@@ -51,10 +51,11 @@ export interface SectionDef {
   title: string;
 }
 
+
 export const CHAPTER_SECTIONS: SectionDef[] = [
+  { key: "facts", title: "مشخصات و اطلاعات" },
   { key: "narrative", title: "زندگی‌نامه و سیره" },
   { key: "timeline", title: "خط زمانی زندگی" },
-  { key: "facts", title: "مشخصات و اطلاعات" },
   { key: "quotes", title: "سخنان و مفهوم ساده" },
   { key: "keypoints", title: "نکات کلیدی" },
   { key: "glossary", title: "واژه‌نامه" },
