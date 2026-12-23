@@ -1,11 +1,12 @@
 
-import { useEffect, useState } from "react";
 import {
   BookOpen,
   Home,
   ListTree,
   Search,
   X,
+  ChevronDown,
+  ChevronLeft,
 } from "lucide-react";
 import { chapters, toFa } from "../data";
 
@@ -134,28 +135,19 @@ export default function Sidebar() {
           فصل‌ها
         </div>
 
-        {filtered.map((c) => (
-          <a
-            key={c.id}
-            href={`#chapter-${c.id}`}
-            onClick={() => setMobileOpen(false)}
-            className={itemCls(`chapter-${c.id}`)}
-          >
-            <span
-              className={`flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-amiri font-bold shrink-0 ${
-                active === `chapter-${c.id}`
-                  ? "bg-gold text-emerald-deep"
-                  : "bg-parchment text-emerald-rich"
-              }`}
-            >
-              {toFa(c.number)}
-            </span>
+        const [openChapters, setOpenChapters] = useState<
+  Record<string, boolean>
+>({});
 
-            <span className="truncate">
-              {c.name} {c.honorific}
-            </span>
-          </a>
-        ))}
+const chapterTopics = [
+  { id: "facts", title: "مشخصات و اطلاعات" },
+  { id: "narrative", title: "زندگی‌نامه و سیره" },
+  { id: "timeline", title: "خط زمانی زندگی" },
+  { id: "quotes", title: "سخنان و مفهوم ساده" },
+  { id: "keypoints", title: "نکات کلیدی" },
+  { id: "glossary", title: "واژه‌نامه" },
+  { id: "summary", title: "جمع‌بندی" },
+];
 
         {filtered.length === 0 && (
           <p className="px-3 py-4 text-sm text-ink/50">
