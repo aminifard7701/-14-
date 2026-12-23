@@ -26,7 +26,7 @@ export function IntroSection() {
         <div className="rounded-[2rem] bg-white border border-gold/25 shadow-sm px-6 py-9 sm:px-10 reveal">
           <div className="space-y-5">
             {intro.paragraphs.map((p, i) => (
-              <p key={i} className={`leading-9 text-ink/85 text-[15.5px] ${i === 0 ? "drop-cap" : ""}`}>
+              <p key={i} className="leading-9 text-ink/85 text-[15.5px]">
                 {p}
               </p>
             ))}
