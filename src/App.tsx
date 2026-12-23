@@ -49,10 +49,12 @@ export default function App() {
         )
       );
 
-      const current = elements
-        .filter((el) => el.getBoundingClientRect().top <= 150)
-        .at(-1);
+      const reached = elements.filter(
+  (el) => el.getBoundingClientRect().top <= 150
+);
 
+const current = reached[reached.length - 1];
+      
       const heading = current
         ?.querySelector("h1, h2, h3")
         ?.textContent?.replace(/\s+/g, " ")
