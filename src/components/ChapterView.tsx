@@ -218,10 +218,19 @@ export default function ChapterView({ chapter }: { chapter: Chapter }) {
           </div>
         </header>
 
+{/* Facts - مشخصات و اطلاعات در ابتدای فصل */}
+<SectionHeading
+  icon={Info}
+  title={CHAPTER_SECTIONS[0].title}
+  page={sp.facts}
+  id={`chapter-${chapter.id}-facts`}
+/>
+<FactsGrid chapter={chapter} />
+
         {/* Narrative */}
         <SectionHeading
           icon={BookOpenText}
-          title={CHAPTER_SECTIONS[0].title}
+          title={CHAPTER_SECTIONS[1].title}
           page={sp.narrative}
           id={`chapter-${chapter.id}-narrative`}
         />
@@ -246,20 +255,11 @@ export default function ChapterView({ chapter }: { chapter: Chapter }) {
         {/* Timeline */}
         <SectionHeading
           icon={CalendarDays}
-          title={CHAPTER_SECTIONS[1].title}
+          title={CHAPTER_SECTIONS[2].title}
           page={sp.timeline}
           id={`chapter-${chapter.id}-timeline`}
         />
         <Timeline chapter={chapter} />
-
-        {/* Facts */}
-        <SectionHeading
-          icon={Info}
-          title={CHAPTER_SECTIONS[2].title}
-          page={sp.facts}
-          id={`chapter-${chapter.id}-facts`}
-        />
-        <FactsGrid chapter={chapter} />
 
         {/* Quotes */}
         <SectionHeading
