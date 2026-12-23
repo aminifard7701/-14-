@@ -1,0 +1,104 @@
+import { useEffect, useState } from "react";
+import { BookOpen, Home, ListTree, Search } from "lucide-react";
+import { chapters, toFa } from "../data";
+
+export default function Sidebar() {
+  const [active, setActive] = useState<string>("cover");
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const ids = ["cover", "toc", "intro", ...chapters.map((c) => `chapter-${c.id}`), "closing"];
+    const onScroll = () => {
+      const y = window.scrollY + window.innerHeight * 0.35;
+      let current = "cover";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const filtered = chapters.filter(
+    (c) =>
+      !query ||
+      c.name.includes(query) ||
+      c.subtitle.includes(query) ||
+      String(c.number).includes(query)
+  );
+
+  const itemCls = (id: string) =>
+    `flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition ${
+      active === id
+        ? "bg-emerald-deep text-gold-light font-bold shadow"
+        : "text-ink/70 hover:bg-parchment hover:text-emerald-deep"
+    }`;
+
+  return (
+    <aside className="no-print hidden xl:flex flex-col fixed right-0 top-0 h-full w-64 z-40 bg-white/90 backdrop-blur border-l border-gold/25 shadow-[-10px_0_40px_rgba(11,61,46,0.08)]">
+      <div className="px-4 pt-5 pb-3 border-b border-sand">
+        <p className="font-amiri font-bold text-emerald-deep text-lg leading-7">
+          مختصری از زندگی‌نامه
+          <br />
+          چهارده معصوم (ع)
+        </p>
+      </div>
+
+      <div className="px-4 py-3 border-b border-sand">
+        <label className="flex items-center gap-2 rounded-xl bg-parchment border border-gold/30 px-3 py-2">
+          <Search className="w-4 h-4 text-ink/50 shrink-0" />
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="جستجو در فصل‌ها..."
+            className="w-full bg-transparent text-sm outline-none placeholder:text-ink/40"
+          />
+        </label>
+      </div>
+
+      <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+        <a href="#cover" className={itemCls("cover")}>
+          <Home className="w-4 h-4 shrink-0" />
+          جلد کتاب
+        </a>
+        <a href="#toc" className={itemCls("toc")}>
+          <ListTree className="w-4 h-4 shrink-0" />
+          فهرست مطالب
+        </a>
+        <a href="#intro" className={itemCls("intro")}>
+          <BookOpen className="w-4 h-4 shrink-0" />
+          مقدمه
+        </a>
+        <div className="pt-2 pb-1 px-3 text-[11px] font-bold text-ink/40">فصل‌ها</div>
+        {filtered.map((c) => (
+          <a key={c.id} href={`#chapter-${c.id}`} className={itemCls(`chapter-${c.id}`)}>
+            <span
+              className={`flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-amiri font-bold shrink-0 ${
+                active === `chapter-${c.id}` ? "bg-gold text-emerald-deep" : "bg-parchment text-emerald-rich"
+              }`}
+            >
+              {toFa(c.number)}
+            </span>
+            <span className="truncate">
+              {c.name} {c.honorific}
+            </span>
+          </a>
+        ))}
+        {filtered.length === 0 && (
+          <p className="px-3 py-4 text-sm text-ink/50">فصلی یافت نشد.</p>
+        )}
+        <a href="#closing" className={itemCls("closing")}>
+          <BookOpen className="w-4 h-4 shrink-0" />
+          سخن پایانی
+        </a>
+      </nav>
+
+      <div className="px-4 py-3 border-t border-sand text-[11px] text-ink/45 text-center">
+        ۱۴ فصل • ۷ بخش در هر فصل
+      </div>
+    </aside>
+  );
+}
