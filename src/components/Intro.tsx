@@ -56,7 +56,7 @@ export function ClosingSection() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(15,81,50,0.5)_0%,rgba(7,31,24,0.95)_80%)]" />
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
         <div className="frame-ornate rounded-[2rem] bg-emerald-deep/40 backdrop-blur-sm px-6 py-12 sm:px-12 text-center reveal">
-          <h2 className="font-amiri font-bold text-4xl sm:text-5xl text-gold-gradient">سخن پایانی</h2>
+          <h2 className="font-amiri font-bold text-3xl sm:text-4xl leading-relaxed text-gold-gradient">سخن پایانی</h2>
           <div className="flex items-center justify-center gap-3 mt-6">
             <span className="h-px w-20 bg-gradient-to-l from-transparent to-gold/70" />
             <span className="w-2 h-2 rotate-45 bg-gold" />
