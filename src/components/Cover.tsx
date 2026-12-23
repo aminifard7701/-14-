@@ -42,7 +42,7 @@ export default function Cover() {
           <h1 className="font-amiri font-bold text-4xl sm:text-6xl leading-[1.3] text-gold-gradient drop-shadow-lg">
             مختصری از زندگی‌نامه
           </h1>
-          <h2 className="font-amiri font-bold text-3xl sm:text-5xl leading-[1.4] mt-2 text-white">
+          <h2 className="font-amiri font-bold text-2xl sm:text-4xl leading-[1.5] mt-2 text-white">
             چهارده معصوم <span className="text-gold-light">(علیهم‌السلام)</span>
           </h2>
 
