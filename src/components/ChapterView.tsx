@@ -234,7 +234,7 @@ export default function ChapterView({ chapter }: { chapter: Chapter }) {
               </h4>
               <div className="space-y-4">
                 {block.paragraphs.map((p, j) => (
-                  <p key={j} className={`leading-9 text-ink/85 text-[15.5px] ${j === 0 ? "drop-cap" : ""}`}>
+                  <p key={j} className="leading-9 text-ink/85 text-[15.5px]">
                     {p}
                   </p>
                 ))}
