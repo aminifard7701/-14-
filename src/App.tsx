@@ -1,5 +1,11 @@
-import { useEffect, useState } from "react";
-import { ArrowUp, FileDown, BookOpen } from "lucide-react";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUp,
+  FileDown,
+  BookOpen,
+  BookmarkCheck,
+} from "lucide-react";
 import Cover from "./components/Cover";
 import TableOfContents from "./components/TableOfContents";
 import ChapterView from "./components/ChapterView";
@@ -7,53 +13,148 @@ import Sidebar from "./components/Sidebar";
 import { IntroSection, ClosingSection } from "./components/Intro";
 import { chapters } from "./data";
 
+type SavedPosition = {
+  y: number;
+  label: string;
+  page?: string;
+};
+
+const STORAGE_KEY = "fourteen-book-reading-position-v1";
+
+function readSavedPosition(): SavedPosition | null {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY);
+    return value ? JSON.parse(value) as SavedPosition : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
+  const [savedPosition, setSavedPosition] =
+    useState<SavedPosition | null>(readSavedPosition);
+
+  const lastSaveRef = useRef(0);
 
   useEffect(() => {
+    const savePosition = () => {
+      const y = window.scrollY;
+      if (y < 100) return;
+
+      const elements = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          "#cover, #toc, #intro, [id^='chapter-'], #closing"
+        )
+      );
+
+      const current = elements
+        .filter((el) => el.getBoundingClientRect().top <= 150)
+        .at(-1);
+
+      const heading = current
+        ?.querySelector("h1, h2, h3")
+        ?.textContent?.replace(/\s+/g, " ")
+        .trim();
+
+      const page = current
+        ?.querySelector(".mr-auto")
+        ?.textContent?.replace(/\s+/g, " ")
+        .trim();
+
+      const position: SavedPosition = {
+        y,
+        label: heading || current?.id || "مطالعه کتاب",
+        page: page || undefined,
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(position));
+      setSavedPosition(position);
+    };
+
     const onScroll = () => {
       const h = document.documentElement;
       const total = h.scrollHeight - h.clientHeight;
-      setProgress(total > 0 ? (h.scrollTop / total) * 100 : 0);
+
+      setProgress(
+        total > 0 ? (h.scrollTop / total) * 100 : 0
+      );
+
       setShowTop(h.scrollTop > 600);
+
+      if (Date.now() - lastSaveRef.current > 800) {
+        lastSaveRef.current = Date.now();
+        savePosition();
+      }
     };
-    onScroll();
+
+    const onPageHide = () => savePosition();
+
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("pagehide", onPageHide);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pagehide", onPageHide);
+    };
   }, []);
+
+  const continueReading = () => {
+    if (!savedPosition) return;
+
+    window.scrollTo({
+      top: savedPosition.y,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <div className="min-h-screen bg-ivory" dir="rtl">
-      {/* Top bar */}
       <header className="no-print fixed top-0 inset-x-0 z-50 bg-night/90 backdrop-blur border-b border-gold/25">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 h-14 flex items-center gap-3">
           <a href="#cover" className="flex items-center gap-2.5 shrink-0">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-br from-gold-light to-gold-deep">
               <BookOpen className="w-4 h-4 text-emerald-deep" />
             </span>
+
             <span className="font-amiri font-bold text-gold-light text-base sm:text-lg leading-6 hidden sm:block">
               مختصری از زندگی‌نامه چهارده معصوم (ع)
             </span>
           </a>
+
           <div className="flex-1" />
+
+          {savedPosition && (
+            <button
+              onClick={continueReading}
+              title={`${savedPosition.label}${savedPosition.page ? " - " + savedPosition.page : ""}`}
+              className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-3 py-1.5 text-xs sm:text-sm text-gold-light hover:bg-gold/10 transition"
+            >
+              <BookmarkCheck className="w-4 h-4" />
+              ادامه مطالعه
+            </button>
+          )}
+
           <a
             href="#toc"
             className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-gold/40 px-4 py-1.5 text-sm text-gold-light hover:bg-gold/10 transition"
           >
             فهرست مطالب
           </a>
+
           <button
             onClick={() => window.print()}
             aria-label="دریافت کتاب به صورت PDF"
             title="برای ذخیره کتاب، در پنجره بازشده گزینه Save as PDF را انتخاب کنید"
-            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-gold-deep via-gold to-gold-light px-4 py-1.5 text-sm font-bold text-emerald-deep shadow hover:scale-[1.03] transition"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-l from-gold-deep via-gold to-gold-light px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-bold text-emerald-deep shadow hover:scale-[1.03] transition"
           >
             <FileDown className="w-4 h-4" />
-            دریافت کتاب PDF
+            <span className="hidden sm:inline">دریافت کتاب PDF</span>
+            <span className="sm:hidden">PDF</span>
           </button>
         </div>
-        {/* Progress bar */}
+
         <div className="h-[3px] bg-white/10">
           <div
             className="h-full bg-gradient-to-l from-gold-light via-gold to-gold-deep transition-[width] duration-150"
@@ -64,23 +165,25 @@ export default function App() {
 
       <Sidebar />
 
-      {/* Main content (offset for sidebar on xl screens) */}
       <main className="xl:pr-64 pt-14">
         <Cover />
         <TableOfContents />
         <IntroSection />
+
         {chapters.map((ch) => (
           <ChapterView key={ch.id} chapter={ch} />
         ))}
+
         <ClosingSection />
       </main>
 
-      {/* Back to top */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="بازگشت به بالا"
         className={`no-print fixed bottom-6 left-6 z-50 flex items-center justify-center w-12 h-12 rounded-full bg-emerald-deep text-gold-light shadow-[0_10px_30px_rgba(11,61,46,0.4)] border border-gold/40 transition-all hover:scale-110 ${
-          showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
+          showTop
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >
         <ArrowUp className="w-5 h-5" />
