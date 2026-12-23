@@ -39,10 +39,10 @@ export default function Cover() {
           </div>
 
           {/* Title */}
-          <h1 className="font-amiri font-bold text-3xl sm:text-5xl leading-[1.4] px-1 text-gold-gradient drop-shadow-lg">
+          <h1 className="font-amiri font-bold text-2xl sm:text-4xl leading-[1.4] px-1 text-gold-gradient drop-shadow-lg">
             مختصری از زندگی‌نامه
           </h1>
-          <h2 className="font-amiri font-bold text-2xl sm:text-4xl leading-[1.5] mt-2 text-white">
+          <h2 className="font-amiri font-bold text-text-xl sm:text-3xl leading-[1.5] mt-2 text-white">
             چهارده معصوم <span className="text-gold-light">(علیهم‌السلام)</span>
           </h2>
 
