@@ -78,18 +78,6 @@ body {
   color: transparent;
 }
 
-/* ---------- Drop cap for paragraphs ---------- */
-.drop-cap::first-letter {
-  font-family: var(--font-amiri);
-  font-weight: 700;
-  font-size: 2.6em;
-  line-height: 1;
-  float: right;
-  margin-left: 0.35rem;
-  margin-top: 0.15rem;
-  color: var(--color-emerald-rich);
-}
-
 /* ---------- Dotted leader lines in TOC ---------- */
 .toc-leader {
   flex: 1;
