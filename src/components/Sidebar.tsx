@@ -139,15 +139,73 @@ export default function Sidebar() {
   Record<string, boolean>
 >({});
 
-const chapterTopics = [
-  { id: "facts", title: "مشخصات و اطلاعات" },
-  { id: "narrative", title: "زندگی‌نامه و سیره" },
-  { id: "timeline", title: "خط زمانی زندگی" },
-  { id: "quotes", title: "سخنان و مفهوم ساده" },
-  { id: "keypoints", title: "نکات کلیدی" },
-  { id: "glossary", title: "واژه‌نامه" },
-  { id: "summary", title: "جمع‌بندی" },
-];
+
+{filtered.map((c) => (
+  <div key={c.id} className="space-y-1">
+
+    <div className="flex items-center gap-1">
+
+      <a
+        href={`#chapter-${c.id}`}
+        onClick={() => setMobileOpen(false)}
+        className={`${itemCls(`chapter-${c.id}`)} flex-1 min-w-0`}
+      >
+        <span
+          className={`flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-amiri font-bold shrink-0 ${
+            active === `chapter-${c.id}`
+              ? "bg-gold text-emerald-deep"
+              : "bg-parchment text-emerald-rich"
+          }`}
+        >
+          {toFa(c.number)}
+        </span>
+
+        <span className="truncate">
+          {c.name} {c.honorific}
+        </span>
+      </a>
+
+      <button
+        type="button"
+        onClick={() =>
+          setOpenChapters((prev) => ({
+            ...prev,
+            [c.id]: !prev[c.id],
+          }))
+        }
+        aria-label={`نمایش موضوعات ${c.name}`}
+        aria-expanded={!!openChapters[c.id]}
+        className="flex items-center justify-center w-8 h-8 rounded-lg text-emerald-deep hover:bg-parchment shrink-0"
+      >
+        {openChapters[c.id] ? (
+          <ChevronDown className="w-4 h-4" />
+        ) : (
+          <ChevronLeft className="w-4 h-4" />
+        )}
+      </button>
+
+    </div>
+
+    {openChapters[c.id] && (
+      <div className="mr-7 pr-3 border-r-2 border-gold/40 space-y-1 py-1">
+
+        {chapterTopics.map((topic) => (
+          <a
+            key={topic.id}
+            href={`#chapter-${c.id}-${topic.id}`}
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs text-ink/70 hover:bg-parchment hover:text-emerald-deep transition"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+            <span>{topic.title}</span>
+          </a>
+        ))}
+
+      </div>
+    )}
+
+  </div>
+))}
 
         {filtered.length === 0 && (
           <p className="px-3 py-4 text-sm text-ink/50">
@@ -210,3 +268,16 @@ const chapterTopics = [
     </>
   );
 }
+const [openChapters, setOpenChapters] = useState<
+  Record<string, boolean>
+>({});
+
+const chapterTopics = [
+  { id: "facts", title: "مشخصات و اطلاعات" },
+  { id: "narrative", title: "زندگی‌نامه و سیره" },
+  { id: "timeline", title: "خط زمانی زندگی" },
+  { id: "quotes", title: "سخنان و مفهوم ساده" },
+  { id: "keypoints", title: "نکات کلیدی" },
+  { id: "glossary", title: "واژه‌نامه" },
+  { id: "summary", title: "جمع‌بندی" },
+];
