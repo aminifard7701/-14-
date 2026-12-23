@@ -271,13 +271,3 @@ export default function Sidebar() {
 const [openChapters, setOpenChapters] = useState<
   Record<string, boolean>
 >({});
-
-const chapterTopics = [
-  { id: "facts", title: "مشخصات و اطلاعات" },
-  { id: "narrative", title: "زندگی‌نامه و سیره" },
-  { id: "timeline", title: "خط زمانی زندگی" },
-  { id: "quotes", title: "سخنان و مفهوم ساده" },
-  { id: "keypoints", title: "نکات کلیدی" },
-  { id: "glossary", title: "واژه‌نامه" },
-  { id: "summary", title: "جمع‌بندی" },
-];
