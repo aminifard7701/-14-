@@ -8,3 +8,12 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>
 );
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/-14-/sw.js")
+      .catch((error) => {
+        console.error("Service Worker Error:", error);
+      });
+  });
+}
