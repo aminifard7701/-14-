@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Tahoma", sans-serif;
+  --font-amiri: "Amiri", "Scheherazade New", serif;
+  --font-scheherazade: "Scheherazade New", "Amiri", serif;
+
+  --color-ivory: #faf6ec;
+  --color-parchment: #f4ecd9;
+  --color-sand: #ece0c4;
+  --color-ink: #1c2420;
+  --color-emerald-deep: #0b3d2e;
+  --color-emerald-rich: #0f5132;
+  --color-emerald-soft: #177245;
+  --color-teal-deep: #0e5f56;
+  --color-gold: #c9a227;
+  --color-gold-deep: #a8821c;
+  --color-gold-light: #e8cf7a;
+  --color-clay: #b4552d;
+  --color-night: #071f18;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Islamic geometric pattern (8-point star lattice) ---------- */
+.pattern-stars {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23c9a227' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M36 8 L43 29 L64 36 L43 43 L36 64 L29 43 L8 36 L29 29 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0 L14 14 M72 0 L58 14 M0 72 L14 58 M72 72 L58 58'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-stars-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.10' stroke-width='1'%3E%3Cpath d='M36 8 L43 29 L64 36 L43 43 L36 64 L29 43 L8 36 L29 29 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0 L14 14 M72 0 L58 14 M0 72 L14 58 M72 72 L58 58'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.pattern-dots {
+  background-image: radial-gradient(rgba(201, 162, 39, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* ---------- Ornate double frame ---------- */
+.frame-ornate {
+  position: relative;
+}
+.frame-ornate::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.frame-ornate::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* ---------- Gold gradient text ---------- */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f3dd8f 0%, #c9a227 45%, #9a7a14 70%, #e8cf7a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Drop cap for paragraphs ---------- */
+.drop-cap::first-letter {
+  font-family: var(--font-amiri);
+  font-weight: 700;
+  font-size: 2.6em;
+  line-height: 1;
+  float: right;
+  margin-left: 0.35rem;
+  margin-top: 0.15rem;
+  color: var(--color-emerald-rich);
+}
+
+/* ---------- Dotted leader lines in TOC ---------- */
+.toc-leader {
+  flex: 1;
+  border-bottom: 2px dotted rgba(15, 81, 50, 0.35);
+  margin: 0 0.5rem;
+  transform: translateY(-4px);
+}
+.toc-leader-light {
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-parchment);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--color-emerald-rich), var(--color-gold-deep));
+  border-radius: 8px;
+}
+
+/* ---------- Reveal animation ---------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+/* ---------- Print / PDF ---------- */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .chapter-section {
+    break-before: page;
+    page-break-before: always;
+  }
+  .chapter-section:first-of-type {
+    break-before: auto;
+  }
+}
